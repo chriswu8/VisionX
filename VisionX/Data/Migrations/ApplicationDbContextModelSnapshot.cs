@@ -22,6 +22,53 @@ namespace VisionX.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("VisionX.Models.Appointment", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("Day")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ExamID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Month")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("PatientID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Time")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Year")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("ExamID");
+
+                    b.HasIndex("PatientID");
+
+                    b.ToTable("Appointment", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            Day = "21",
+                            ExamID = 1,
+                            Month = "January",
+                            PatientID = 1,
+                            Time = "9:00",
+                            Year = "2023"
+                        });
+                });
+
             modelBuilder.Entity("VisionX.Models.Exam", b =>
                 {
                     b.Property<int>("Id")
@@ -94,6 +141,12 @@ namespace VisionX.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsEditing")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSelected")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LastName")
                         .HasColumnType("nvarchar(max)");
 
@@ -134,6 +187,8 @@ namespace VisionX.Data.Migrations
                             City = "Vancouver",
                             Email = "test@mail.com",
                             FirstName = "Edmond",
+                            IsEditing = false,
+                            IsSelected = false,
                             LastName = "Chen",
                             MiddleName = "Li",
                             Occupation = "test",
@@ -150,6 +205,8 @@ namespace VisionX.Data.Migrations
                             City = "Richmond",
                             Email = "test@mail.com",
                             FirstName = "Chris",
+                            IsEditing = false,
+                            IsSelected = false,
                             LastName = "Wu",
                             MiddleName = "Yue",
                             Occupation = "test",
@@ -166,6 +223,8 @@ namespace VisionX.Data.Migrations
                             City = "Vancouver",
                             Email = "test@mail.com",
                             FirstName = "Kris",
+                            IsEditing = false,
+                            IsSelected = false,
                             LastName = "Ocampo",
                             MiddleName = "Li",
                             Occupation = "test",
@@ -174,6 +233,21 @@ namespace VisionX.Data.Migrations
                             Province = "BC",
                             ProvincialHealthNumber = "12345"
                         });
+                });
+
+            modelBuilder.Entity("VisionX.Models.Appointment", b =>
+                {
+                    b.HasOne("VisionX.Models.Exam", "Exam")
+                        .WithMany()
+                        .HasForeignKey("ExamID");
+
+                    b.HasOne("VisionX.Models.Patient", "Patient")
+                        .WithMany()
+                        .HasForeignKey("PatientID");
+
+                    b.Navigation("Exam");
+
+                    b.Navigation("Patient");
                 });
 #pragma warning restore 612, 618
         }

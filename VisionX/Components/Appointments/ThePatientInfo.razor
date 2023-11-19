@@ -1,72 +1,76 @@
-﻿<div class="patient-info">
+﻿@inject VisionX.Services.PatientService PatientService
+@inject Microsoft.JSInterop.IJSRuntime JSRuntime
+
+
+<div class="patient-info">
     <div class="input-row">
         <div class="input-label last-name-div">Last Name:</div>
-        <input class="input-field last-name-input" type="text"/>
+        <input id="lastNameInput" class="input-field last-name-input" type="text" @bind="SelectedPatient.LastName"  />
     </div>
     <div class="input-row">
-        <div class="input-label first-name-div  ">First Name:</div>
-        <input class="input-field first-name-input" type="text" />
+        <div class="input-label first-name-div">First Name:</div>
+        <input id="firstNameInput" class="input-field first-name-input" type="text" @bind="SelectedPatient.FirstName" />
     </div>
     <div class="info-columns">
         <div class="left-column">
             <div class="input-row">
                 <div class="input-label">Address:</div>
-                <input class="input-field" type="text" />
+                <input id="addressInput" class="input-field" type="text" @bind="SelectedPatient.Address" />
             </div>
             <div class="input-row">
                 <div class="input-label">City:</div>
-                <input class="input-field" type="text" />
+                <input id="cityInput" class="input-field" type="text" @bind="SelectedPatient.City" />
             </div>
             <div class="input-row">
                 <div class="input-label">Birthday Date:</div>
-                <input class="input-field" type="date" />
+                <input id="birthDateInput" class="input-field" type="date" @bind="SelectedPatient.BirthDate" />
             </div>
             <div class="input-row">
                 <div class="input-label">Phone:</div>
-                <input class="input-field" type="tel" />
+                <input id="phoneInput" class="input-field" type="tel" @bind="SelectedPatient.Phone" />
             </div>
             <div class="input-row">
                 <div class="input-label">E-mail:</div>
-                <input class="input-field" type="email" />
-            </div> <br /><br />
+                <input id="emailInput" class="input-field" type="email" @bind="SelectedPatient.Email" />
+            </div>
             <div class="input-row">
                 <div class="input-label">Occupation:</div>
-                <input class="input-field" type="text" />
+                <input id="occupationInput" class="input-field" type="text" @bind="SelectedPatient.Occupation" />
             </div>
             <div class="input-row">
                 <div class="input-label">Last Visit:</div>
-                <input class="input-field" type="date" />
+                <input id="lastVisitInput" class="input-field" type="date" />
             </div>
             <div class="input-row">
                 <div class="input-label">First Visit:</div>
-                <input class="input-field" type="date" />
+                <input id="firstVisitInput" class="input-field" type="date" />
             </div>
         </div>
         <div class="right-column">
             <div class="input-row middle-name-row">
                 <div class="input-label middle-name-div">Middle Name:</div>
-                <input class="input-field middle-name-input" type="text" />
+                <input id="middleNameInput" class="input-field middle-name-input" type="text"
+                    @bind="SelectedPatient.MiddleName" />
             </div>
             <div class="input-row">
                 <div class="input-label">Province:</div>
-                <input class="input-field" type="text" />
-            </div>   
-           
+                <input id="provinceInput" class="input-field" type="text" @bind="SelectedPatient.Province" />
+            </div>
             <div class="input-row">
                 <div class="input-label">Postal Code:</div>
-                <input class="input-field" type="text" />
+                <input id="postalCodeInput" class="input-field" type="text" @bind="SelectedPatient.PostalCode" />
             </div>
             <div class="input-row">
                 <div class="input-label">PHN:</div>
-                <input class="input-field" type="text" />
+                <input id="phnInput" class="input-field" type="text" @bind="SelectedPatient.ProvincialHealthNumber" />
             </div>
             <div class="input-row">
                 <div class="input-label">Insurance:</div>
-                <input class="input-field" type="text" />
+                <input id="insuranceInput" class="input-field" type="text" />
             </div>
             <div class="input-row">
                 <div class="input-label">Misc:</div>
-                <input class="input-field" type="text" />
+                <input id="miscInput" class="input-field" type="text" />
             </div>
         </div>
     </div>
@@ -113,9 +117,10 @@
 
     .buttons {
         display: flex;
-        justify-content: right  ;
+        justify-content: right;
         margin-top: -40px;
-        justify-content: flex-end; /* Change this to flex-end for right alignment */
+        justify-content: flex-end;
+        /* Change this to flex-end for right alignment */
     }
 
     .save-button-info-save,
@@ -128,18 +133,18 @@
         cursor: pointer;
     }
 
-        .save-button-info-save {
+    .save-button-info-save {
         margin-left: 1000px;
-        }
+    }
 
     .cancel-button-info-save {
         margin-left: 10px;
     }
 
     .save-button-info-save:hover,
-        .cancel-button-info-save:hover {
-            background-color: #666;
-        }
+    .cancel-button-info-save:hover {
+        background-color: #666;
+    }
 
     .last-name {
         max-width: 40vw;
@@ -147,14 +152,14 @@
         padding: 5px;
         border: 1px solid #ccc;
         border-radius: 5px;
-        text-align: left; 
+        text-align: left;
     }
 
     .last-name-div {
         margin-right: -111px;
     }
 
-    .last-name-input{
+    .last-name-input {
         max-width: 425px;
     }
 
@@ -174,7 +179,6 @@
     .middle-name-input {
         max-width: 425px;
     }
-
 </style>
 
 @code {
@@ -182,16 +186,24 @@
     [Parameter] public EventCallback OnSaveClicked { get; set; }
     [Parameter] public EventCallback OnCancelClicked { get; set; }
 
+    [Parameter]
+    public VisionX.Models.Patient SelectedPatient { get; set; } = new VisionX.Models.Patient();
+
+    @* [Parameter] 
+     public bool PatientEdit { get; set; } *@
+
+
     // Event handlers
     private async Task OnSave()
     {
         // Emit the OnSaveClicked event
+        await PatientService.UpdatePatientAsync(SelectedPatient);
         await OnSaveClicked.InvokeAsync();
     }
 
     private async Task OnCancel()
     {
-        Console.WriteLine("Cancel button clicked."); 
+        Console.WriteLine("Cancel button clicked.");
 
         // Emit the OnCancelClicked event
         await OnCancelClicked.InvokeAsync();
