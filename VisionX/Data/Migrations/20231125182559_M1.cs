@@ -14,6 +14,62 @@ namespace VisionX.Data.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "Exam",
+                columns: table => new
+                {
+                    ExamId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ExamMonth = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ExamDay = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ExamYear = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ExamTime = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Complaint = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    EyeDrops = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    HistoryOfCancer = table.Column<bool>(type: "bit", nullable: false),
+                    HistoryOfCataracts = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfDiabetes = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfHeartProblems = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfHIV = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfKidneyDisease = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfMacularDegeneration = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfRetinalDetachment = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfStroke = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfThyroid = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfTuberculosis = table.Column<bool>(type: "bit", nullable: true),
+                    HistoryOfNeuromuscularDisease = table.Column<bool>(type: "bit", nullable: true),
+                    UncorrectedSphere = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UncorrectedCyliner = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UncorrectedAxis = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CorrectedSphere = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CorrectedCyliner = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CorrectedAxis = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Sex = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    LifeStage = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    BloodPressure = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    GlaucomaFamilyHistory = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    HasGlaucoma = table.Column<bool>(type: "bit", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Exam", x => x.ExamId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Service",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Code = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Fee = table.Column<int>(type: "int", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Service", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Patient",
                 columns: table => new
                 {
@@ -32,11 +88,13 @@ namespace VisionX.Data.Migrations
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Occupation = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     IsSelected = table.Column<bool>(type: "bit", nullable: false),
-                    IsEditing = table.Column<bool>(type: "bit", nullable: false)
+                    IsEditing = table.Column<bool>(type: "bit", nullable: false),
+                    ExamId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Patient", x => x.PatientID);
+<<<<<<< HEAD:VisionX/Data/Migrations/20231125182559_M1.cs
                 });
 
             migrationBuilder.CreateTable(
@@ -68,6 +126,14 @@ namespace VisionX.Data.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Service", x => x.Id);
+=======
+                    table.ForeignKey(
+                        name: "FK_Patient_Exam_ExamId",
+                        column: x => x.ExamId,
+                        principalTable: "Exam",
+                        principalColumn: "ExamId",
+                        onDelete: ReferentialAction.Cascade);
+>>>>>>> 7b488a301771417feb75a561b06c5e6ce1bb0e75:VisionX/Data/Migrations/20231125181758_M1.cs
                 });
 
             migrationBuilder.CreateTable(
@@ -99,13 +165,13 @@ namespace VisionX.Data.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "Patient",
-                columns: new[] { "PatientID", "Address", "BirthDate", "City", "Email", "FirstName", "IsEditing", "IsSelected", "LastName", "MiddleName", "Occupation", "Phone", "PostalCode", "Province", "ProvincialHealthNumber" },
+                table: "Exam",
+                columns: new[] { "ExamId", "BloodPressure", "Complaint", "CorrectedAxis", "CorrectedCyliner", "CorrectedSphere", "ExamDay", "ExamMonth", "ExamTime", "ExamYear", "EyeDrops", "GlaucomaFamilyHistory", "HasGlaucoma", "HistoryOfCancer", "HistoryOfCataracts", "HistoryOfDiabetes", "HistoryOfHIV", "HistoryOfHeartProblems", "HistoryOfKidneyDisease", "HistoryOfMacularDegeneration", "HistoryOfNeuromuscularDisease", "HistoryOfRetinalDetachment", "HistoryOfStroke", "HistoryOfThyroid", "HistoryOfTuberculosis", "LifeStage", "Sex", "UncorrectedAxis", "UncorrectedCyliner", "UncorrectedSphere" },
                 values: new object[,]
                 {
-                    { 1, "123 Main st", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Vancouver", "test@mail.com", "Edmond", false, false, "Chen", "Li", "test", "233132", "VA2 34B", "BC", "12345" },
-                    { 2, "123 Test St", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Richmond", "test@mail.com", "Chris", false, false, "Wu", "Yue", "test", "233132", "VA2 34B", "BC", "12345" },
-                    { 3, "123 Minor st", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Vancouver", "test@mail.com", "Kris", false, false, "Ocampo", "Li", "test", "233132", "VA2 34B", "BC", "12345" }
+                    { 1, "Normal", "", "na", "na", "na", "1", "1", "11", "2011", "", "None", false, false, false, false, false, false, false, false, false, false, false, false, false, "Young adulthood", "Male", "na", "na", "0.00" },
+                    { 2, "Normal", "", "na", "na", "na", "2", "2", "10:00AM", "2022", "", "None", false, false, false, false, false, false, false, false, false, false, false, false, false, "Young adulthood", "Male", "na", "na", "0.00" },
+                    { 3, "Normal", "", "na", "na", "na", null, "3", "13:00", "2013", "", "None", false, false, false, false, false, false, false, false, false, false, false, false, false, "Young adulthood", "Male", "na", "na", "0.00" }
                 });
 
             migrationBuilder.InsertData(
@@ -124,8 +190,18 @@ namespace VisionX.Data.Migrations
                 values: new object[,]
                 {
                     { 1, "REE1", "Regular Eye Exam", 100 },
-                    { 2, "GEE1", "General Eye Exam", 200 },
+                    { 2, "GEE1", "Glaucoma Eye Exam", 200 },
                     { 3, "YEE1", "Regular Eye Exam 3", 300 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Patient",
+                columns: new[] { "PatientID", "Address", "BirthDate", "City", "Email", "ExamId", "FirstName", "IsEditing", "IsSelected", "LastName", "MiddleName", "Occupation", "Phone", "PostalCode", "Province", "ProvincialHealthNumber" },
+                values: new object[,]
+                {
+                    { 1, "123 Main st", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Vancouver", "test@mail.com", 1, "Edmond", false, false, "Chen", "Li", "test", "233132", "VA2 34B", "BC", "12345" },
+                    { 2, "123 Test St", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Richmond", "test@mail.com", 2, "Chris", false, false, "Wu", "Yue", "test", "233132", "VA2 34B", "BC", "12345" },
+                    { 3, "123 Minor st", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Vancouver", "test@mail.com", 3, "Kris", false, false, "Ocampo", "Li", "test", "233132", "VA2 34B", "BC", "12345" }
                 });
 
             migrationBuilder.InsertData(
@@ -142,6 +218,11 @@ namespace VisionX.Data.Migrations
                 name: "IX_Appointment_ServiceID",
                 table: "Appointment",
                 column: "ServiceID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Patient_ExamId",
+                table: "Patient",
+                column: "ExamId");
         }
 
         /// <inheritdoc />
@@ -158,6 +239,9 @@ namespace VisionX.Data.Migrations
 
             migrationBuilder.DropTable(
                 name: "Service");
+
+            migrationBuilder.DropTable(
+                name: "Exam");
         }
     }
 }
