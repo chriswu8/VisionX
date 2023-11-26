@@ -1,14 +1,17 @@
+@inject VisionX.Services.InvoiceService invoiceService
+
 <!-- ThePayment.razor -->
 <div class="payment-modal">
     <div class="left-payment-panel">
-        <h4 class="small-text">Invoice / Posting Data</h4>
-        <input type="text" class="input-field" placeholder="Enter data" />
+        <h4 class="small-text">Code</h4>
+        <input type="text" class="input-field" placeholder="Enter data" @bind="SelectedService.Code" />
 
-        <h4 class="small-text">Date Wanted</h4>
-        <input type="text" class="input-field" placeholder="Enter date" />
+        <h4 class="small-text">Fee</h4>
+        <input type="text" class="input-field" placeholder="Enter date" @bind="SelectedService.Fee" />
 
-        <h4 class="small-text">Insurance</h4>
-        <input type="text" class="input-field" placeholder="Enter insurance details" />
+        <h4 class="small-text">Description</h4>
+        <input type="text" class="input-field" placeholder="Enter insurance details"
+            @bind="SelectedService.Description" />
 
         <div class="payment-type">
             <h4 class="small-text">Payment Type</h4>
@@ -17,7 +20,7 @@
                 <option value="cash">Cash</option>
                 <!-- Add more payment methods as needed -->
             </select>
-            <input type="text" class="input-field small-input" value="0.00" />
+            <input type="text" class="input-field small-input" @bind="FirstPaymentAmount" />
         </div>
 
         <div class="payment-type">
@@ -27,7 +30,7 @@
                 <option value="cash">Cash</option>
                 <!-- Add more payment methods as needed -->
             </select>
-            <input type="text" class="input-field small-input" value="0.00" />
+            <input type="text" class="input-field small-input" @bind="SecondPaymentAmount" />
         </div>
     </div>
 
@@ -44,16 +47,16 @@
                     <p class="red-text">TOTAL:</p>
                 </div>
                 <div class="right-column">
-                    <p>.00</p>
-                    <p>.00</p>
-                    <p>.00</p>
-                    <p class="red-text">0.00</p>
+                    <p>@SelectedService.Fee</p>
+                    <p>@hst</p>
+                    <p>@gst</p>
+                    <p class="red-text">@total</p>
                 </div>
             </div>
         </div>
 
         <div class="buttons">
-            <button class="visionX-button payment-save-button">Save</button>
+            <button class="visionX-button payment-save-button" @onclick="HandlePayment">Save</button>
             <button class="visionX-button payment-exit-button" @onclick="HidePaymentModal">Exit</button>
         </div>
     </div>
@@ -67,12 +70,12 @@
     }
 
     .left-payment-panel {
-        width: 47%; 
+        width: 47%;
         padding: 20px;
     }
 
     .right-payment-panel {
-        width: 53%; 
+        width: 53%;
         padding: 20px;
     }
 
@@ -126,30 +129,75 @@
         gap: 125px;
     }
 
-    .left-column, .right-column {
+    .left-column,
+    .right-column {
         width: 35%;
     }
 
     .buttons {
         margin-top: 20px;
-        display: flex; 
+        display: flex;
     }
 
     .payment-save-button {
-        margin-right: 10px; /* Add some spacing between the buttons */
+        margin-right: 10px;
+        /* Add some spacing between the buttons */
     }
-
 </style>
 
 @code {
     [Parameter] public EventCallback OnExitPaymentClicked { get; set; }
     [Parameter] public EventCallback OnSavePaymentClicked { get; set; }
 
+    [Parameter]
+    public VisionX.Models.Service SelectedService { get; set; }
+
+    public VisionX.Models.Invoice SelectedInvoiceObject {get; set;}
+
+    [Parameter]
+    public int invoiceID { get; set; }
+
+    public int SelectedInvoice { get; set; }
+
+    private decimal? hst = 0;
+    private decimal? gst = 0;
+    private decimal? total = 0;
+    private decimal FirstPaymentAmount { get; set; } = 0.00m;
+    private decimal SecondPaymentAmount { get; set; } = 0.00m;
+
+
+    protected override async void OnInitialized()
+    {
+        SelectedInvoiceObject = await invoiceService.GetInvoiceById(invoiceID);
+        hst = Math.Round((decimal)(SelectedInvoiceObject.Fee * 0.05), 2);
+        gst = Math.Round((decimal)(SelectedInvoiceObject.Fee * 0.07), 2);
+        total = SelectedInvoiceObject.Fee + hst + gst;
+    }
+
     private bool showPaymentModal;
+
+    private async Task HandlePayment()
+    {
+        decimal paymentTotal = FirstPaymentAmount + SecondPaymentAmount;
+        if (paymentTotal >= SelectedInvoiceObject.Fee)
+        {
+            //Console.WriteLine(SelectedProduct.ID);
+            //ProductService.DeleteProduct(SelectedProduct.ID);
+            await invoiceService.DeleteInvoice(invoiceID);
+        }
+        else
+        {
+            //Console.WriteLine(SelectedService.Fee);
+            await invoiceService.UpdateInvoiceFee(invoiceID, (int)(SelectedInvoiceObject.Fee - paymentTotal));
+            SelectedInvoiceObject = await invoiceService.GetInvoiceById(invoiceID);
+        }
+    }
 
     private async Task HidePaymentModal()
     {
         // Emit the OnCancelClicked event
         await OnExitPaymentClicked.InvokeAsync();
     }
+
+
 }
