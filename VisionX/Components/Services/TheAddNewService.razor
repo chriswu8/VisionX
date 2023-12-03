@@ -7,36 +7,22 @@
 <div class="payment-modal">
     <div class="left-payment-panel">
 
-        <h4 class="small-text">ServiceID of new Service</h4>
-        <input type="text" class="input-field" placeholder="Enter Service ID" id="serviceIdInput" @bind="SelectedService.Id" />
-
-
-        <h4 class="small-text">Service Fee requried</h4>
-        <input type="text" class="input-field" placeholder="Enter Service Fee" id="serviceFeeInput" @bind="SelectedService.Fee"/>
-
-        <h4 class="small-text">Service Description required</h4>
-        <input type="text" class="input-field" placeholder="Enter details of new Service "
-            id="serviceDescriptionInput" @bind="SelectedService.Description"/>
-
-        @* <div class="payment-type">
-        <h4 class="small-text">Payment Type</h4>
-        <select class="input-field">
-        <option value="credit">Credit Card</option>
-        <option value="cash">Cash</option>
-        <!-- Add more payment methods as needed -->
-        </select>
-        <input type="text" class="input-field small-input" value="0.00" />
+        <div class="input-container">
+            <h4 class="small-text">Code of new Service</h4>
+            <input type="text" class="input-field" placeholder="Enter Service ID" id="serviceIdInput" />
         </div>
 
-        <div class="payment-type">
-        <h4 class="small-text">2nd Payment Type</h4>
-        <select class="input-field">
-        <option value="credit">Credit Card</option>
-        <option value="cash">Cash</option>
-        <!-- Add more payment methods as needed -->
-        </select>
-        <input type="text" class="input-field small-input" value="0.00" />
-        </div>*@
+        <div class="input-container">
+            <h4 class="small-text">Service Fee required</h4>
+            <input type="text" class="input-field" placeholder="Enter Service Fee" id="serviceFeeInput"
+                 />
+        </div>
+
+        <div class="input-container">
+            <h4 class="small-text">Service Description required</h4>
+            <input type="text" class="input-field" placeholder="Enter details of new Service"
+                id="serviceDescriptionInput" />
+        </div>
     </div>
 
     <div class="right-payment-panel">
@@ -148,14 +134,19 @@
         margin-right: 10px;
         /* Add some spacing between the buttons */
     }
+
+    .input-container {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 10px;
+        /* Adjust the margin as needed */
+    }
 </style>
 
 @code {
     [Parameter] public EventCallback OnExitPaymentClicked { get; set; }
     [Parameter] public EventCallback OnSavePaymentClicked { get; set; }
-    
-    [Parameter]
-    public VisionX.Models.Service SelectedService { get; set; } = new VisionX.Models.Service();
+
     private bool showPaymentModal;
 
     private ElementReference serviceIdInput;
