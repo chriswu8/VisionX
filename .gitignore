@@ -6,6 +6,11 @@
 appsettings.json
 appsettings.Development.json
 
+# Local database, created on first run
+*.db
+*.db-shm
+*.db-wal
+
 # User-specific files
 *.rsuser
 *.suo

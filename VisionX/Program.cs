@@ -18,12 +18,22 @@ builder.Services.AddScoped<PageRowsService>();
 builder.Services.AddScoped<PatientRowsService>();
 builder.Services.AddScoped<EmployeeService>();
 
-string connStr = builder.Configuration.GetConnectionString("DefaultConnection");
+// The data lives in a local SQLite file, so no database server is needed.
+string dbPath = Path.Combine(builder.Environment.ContentRootPath, "visionx.db");
 builder.Services.AddDbContext<ApplicationDbContext>(
-    options => options.UseSqlServer(connStr)
+    options => options.UseSqlite($"Data Source={dbPath}")
 );
 
+// Don't log every database command.
+builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Warning);
+
 var app = builder.Build();
+
+// Create the database with the sample data on first run. Delete visionx.db to start over.
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.EnsureCreated();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -32,8 +42,6 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-
-app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 

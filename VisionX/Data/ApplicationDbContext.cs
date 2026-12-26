@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Identity.Client;
 using VisionX.Models;
 
 namespace VisionX.Data
@@ -41,15 +40,6 @@ namespace VisionX.Data
 
 
             builder.Seed();
-        }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            // Disable logging for this specific DbContext
-            optionsBuilder.UseLoggerFactory(LoggerFactory.Create(builder =>
-                builder.AddFilter((category, level) =>
-                    category == DbLoggerCategory.Database.Command.Name
-                    && level == Microsoft.Extensions.Logging.LogLevel.Information)));
         }
 
     }
