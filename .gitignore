@@ -6,6 +6,9 @@
 appsettings.json
 appsettings.Development.json
 
+# Your own copy of the manual (copyrighted, so never commit it)
+/VisionX/wwwroot/WillsManual/
+
 # Local database, created on first run
 *.db
 *.db-shm

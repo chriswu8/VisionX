@@ -1,19 +1,32 @@
 @page "/TheManual"
+@inject IWebHostEnvironment Env
 
-<div style="display: flex; justify-content: space-between; height: 100%;">
-    <div class="left-page-container">
-        <!-- Left Page -->
-        <iframe src="@GetPdfPageUrl(currentPage - 1)" id="leftPageFrame"></iframe>
+@if (ManualExists)
+{
+    <div style="display: flex; justify-content: space-between; height: 100%;">
+        <div class="left-page-container">
+            <!-- Left Page -->
+            <iframe src="@GetPdfPageUrl(currentPage - 1)" id="leftPageFrame"></iframe>
+        </div>
+        <div class="right-page-container">
+            <!-- Right Page -->
+            <iframe src="@GetPdfPageUrl(currentPage)" id="rightPageFrame"></iframe>
+        </div>
     </div>
-    <div class="right-page-container">
-        <!-- Right Page -->
-        <iframe src="@GetPdfPageUrl(currentPage)" id="rightPageFrame"></iframe>
-    </div>
-</div>
-
-
+}
+else
+{
+    <p class="manual-missing">
+        The manual isn't included with this project. To view your own copy here, save it as
+        <code>wwwroot/WillsManual/WillsManual.pdf</code> and reload this page.
+    </p>
+}
 
 <style>
+    .manual-missing {
+        padding: 20px;
+    }
+
     .prev-page-button, .next-page-button {
         padding: 5px 10px;
         background-color: #19C37D;
@@ -55,6 +68,9 @@
 
 @code {
     private int currentPage = 24;
+
+    // The manual is a copyrighted book, so it isn't part of the project.
+    private bool ManualExists => Env.WebRootFileProvider.GetFileInfo("WillsManual/WillsManual.pdf").Exists;
 
     private bool IsFirstPage => currentPage == 1;
     private bool IsLastPage => currentPage == 493;
